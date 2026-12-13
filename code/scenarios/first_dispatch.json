@@ -14,6 +14,18 @@
         "U2":{"service_time":2, "deadline_time":20}
     },
 
+    "map_points": {
+        "li_start": [2, 12],
+        "wang_start": [12, 13],
+        "zhao_start": [3, 3],
+        "N1": [6, 10],
+        "U1": [26, 8],
+        "N2": [15, 10],
+        "N3": [20, 12],
+        "U2": [8, 5],
+        "N4": [18, 4]
+    },
+
     "travel_minutes":{
         "li_start": {"li_start": 0, "wang_start": 15, "zhao_start": 12, "N1": 3, "U1": 25, "N2": 16, "N3": 18, "U2": 16, "N4": 19},
         "wang_start": {"li_start": 15, "wang_start": 0, "zhao_start": 23, "N1": 12, "U1": 10, "N2": 1, "N3": 3, "U2": 25, "N4": 20},
