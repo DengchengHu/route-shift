@@ -1,0 +1,29 @@
+{
+    "couriers":{   
+        "li":{"name":"李", "start":"li_start","accepts_new_order":false,"route":["N1","U1"]},
+        "wang":{"name":"王", "start":"wang_start","accepts_new_order":true, "route":["N2","U2"]},
+        "zhao":{"name":"赵", "start":"zhao_start","accepts_new_order":true, "route":["N3","N4"]}
+    },
+
+    "orders":{
+        "N1":{"service_time":4},
+        "U1":{"service_time":2,"deadline_time":25},
+        "N2":{"service_time":3},
+        "N3":{"service_time":2},
+        "N4":{"service_time":2},
+        "U2":{"service_time":2, "deadline_time":20}
+    },
+
+    "travel_minutes":{
+        "li_start": {"li_start": 0, "wang_start": 15, "zhao_start": 12, "N1": 3, "U1": 25, "N2": 16, "N3": 18, "U2": 16, "N4": 19},
+        "wang_start": {"li_start": 15, "wang_start": 0, "zhao_start": 23, "N1": 12, "U1": 10, "N2": 1, "N3": 3, "U2": 25, "N4": 20},
+        "zhao_start": {"li_start": 12, "wang_start": 23, "zhao_start": 0, "N1": 11, "U1": 33, "N2": 24, "N3": 26, "U2": 4, "N4": 7},
+        "N1": {"li_start": 3, "wang_start": 12, "zhao_start": 11, "N1": 0, "U1": 22, "N2": 13, "N3": 15, "U2": 13, "N4": 16},
+        "U1": {"li_start": 25, "wang_start": 10, "zhao_start": 33, "N1": 22, "U1": 0, "N2": 9, "N3": 7, "U2": 35, "N4": 30},
+        "N2": {"li_start": 16, "wang_start": 1, "zhao_start": 24, "N1": 13, "U1": 9, "N2": 0, "N3": 2, "U2": 26, "N4": 21},
+        "N3": {"li_start": 18, "wang_start": 3, "zhao_start": 26, "N1": 15, "U1": 7, "N2": 2, "N3": 0, "U2": 28, "N4": 23},
+        "U2": {"li_start": 16, "wang_start": 25, "zhao_start": 4, "N1": 13, "U1": 35, "N2": 26, "N3": 28, "U2": 0, "N4": 5},
+        "N4": {"li_start": 19, "wang_start": 20, "zhao_start": 7, "N1": 16, "U1": 30, "N2": 21, "N3": 23, "U2": 5, "N4": 0}
+    }
+
+}

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# RouteShift local environment
+/route_env/
+.env.*
+!.env.example
