@@ -24,11 +24,18 @@ class RoundRecord:
     reason:str
 
 @dataclass(frozen=True)
+class PlanSnapshot:
+    routes: dict[str, list[str]]
+    evaluation: PlanEvaluation
+
+
+@dataclass(frozen=True)
 class RunResult:
     routes:dict[str,list[str]]
     evaluation:PlanEvaluation
     rounds:list[RoundRecord]
     stop_reason:str
+    snapshots: tuple[PlanSnapshot, ...] = ()
 
 def explain_change(current:PlanEvaluation, candidate:PlanEvaluation)->str:
     for name, before, after in zip(METRIC_NAMES, current.rank, candidate.rank):
@@ -56,6 +63,11 @@ def run_fixed_rotation(
     evaluation=evaluate_plan(scenario, routes, initial_routes)
     rounds=[]
 
+    def snapshot() -> PlanSnapshot:
+        return PlanSnapshot({courier: route.copy() for courier, route in routes.items()}, evaluation)
+
+    snapshots = [snapshot()]
+
     def goal_met(plan:PlanEvaluation) -> bool:
         return not plan.late_urgent_orders and (
             max_reassignments is None or len(plan.reassignments)<=max_reassignments
@@ -74,12 +86,14 @@ def run_fixed_rotation(
 
         except ValueError as error:
             rounds.append(RoundRecord(role, proposal, False, str(error)))
+            snapshots.append(snapshots[-1])
             continue
 
         accepted=candidate.rank<evaluation.rank
         rounds.append(RoundRecord(role, proposal, accepted, explain_change(evaluation, candidate)))
         if accepted:
             routes, evaluation=candidate_routes, candidate
+        snapshots.append(snapshot() if accepted else snapshots[-1])
 
     if goal_met(evaluation):
         stop_reason="达到目标"
@@ -87,13 +101,9 @@ def run_fixed_rotation(
         stop_reason="次数耗尽"
     else:
         stop_reason="预写建议已用完"
-    return RunResult(routes, evaluation, rounds, stop_reason)
+    return RunResult(routes, evaluation, rounds, stop_reason, tuple(snapshots))
 
-def main()->None:
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--max-rounds", type=int, choices=range(1, ROUND_LIMIT + 1), default=ROUND_LIMIT)
-    args=parser.parse_args()
-
+def load_demo() -> tuple[dict, tuple[TransferProposal, ...]]:
     scene_path=Path(__file__).resolve().parent/"scenarios"/"first_dispatch.json"
     with scene_path.open(encoding="utf-8") as scene_file:
         scenario=json.load(scene_file)
@@ -102,8 +112,17 @@ def main()->None:
         TransferProposal("U2", "li", 1),
         TransferProposal("U2", "zhao", 1),
         TransferProposal("U2", "wang", 2),
-        TransferProposal("U1", "wang", 1),        
+        TransferProposal("U1", "wang", 1),
     )
+    return scenario, proposals
+
+
+def main()->None:
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-rounds", type=int, choices=range(1, ROUND_LIMIT + 1), default=ROUND_LIMIT)
+    args=parser.parse_args()
+
+    scenario, proposals = load_demo()
     result=run_fixed_rotation(scenario, proposals, max_rounds=args.max_rounds)
     for index, record in enumerate(result.rounds, start=1):
         proposal=record.proposal
