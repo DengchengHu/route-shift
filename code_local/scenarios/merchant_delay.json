@@ -1,0 +1,19 @@
+{
+  "name": "商家延迟出餐引发后续急单超时",
+  "event": {"minute": 8, "order_id": "A", "ready_minute": 19},
+  "completed": {"C": {"courier": "li", "minute": 6}},
+  "couriers": {
+    "li": {"name": "小李", "start": "li_now", "accepts_new_order": true, "route": ["A", "U"]},
+    "wang": {"name": "小王", "start": "wang_now", "accepts_new_order": true, "route": ["B"]},
+    "zhao": {"name": "小赵", "start": "zhao_now", "accepts_new_order": true, "route": []}
+  },
+  "orders": {
+    "A": {"pickup": "取A", "dropoff": "送A", "ready_minute": 9, "deadline_time": 26, "urgent": false},
+    "U": {"pickup": "取U", "dropoff": "送U", "ready_minute": 8, "deadline_time": 22, "urgent": true},
+    "B": {"dropoff": "送B", "picked_by": "wang", "deadline_time": 12, "urgent": true}
+  },
+  "map_points": {
+    "li_now": [1, 1], "wang_now": [4, 4], "zhao_now": [10, 5],
+    "取A": [2, 1], "送A": [4, 1], "取U": [4, 2], "送U": [7, 2], "送B": [5, 4]
+  }
+}

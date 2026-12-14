@@ -1,0 +1,20 @@
+{
+  "name": "两笔急单竞争小王的首站",
+  "event": {"minute": 8, "order_id": "A", "ready_minute": 19},
+  "completed": {},
+  "couriers": {
+    "li": {"name": "小李", "start": "li_now", "accepts_new_order": false, "route": ["A", "U", "V"]},
+    "wang": {"name": "小王", "start": "wang_now", "accepts_new_order": true, "route": []},
+    "zhao": {"name": "小赵", "start": "zhao_now", "accepts_new_order": true, "route": []}
+  },
+  "orders": {
+    "A": {"pickup": "取A", "dropoff": "送A", "ready_minute": 8, "deadline_time": 24, "urgent": false, "fixed_courier": "li"},
+    "U": {"pickup": "取U", "dropoff": "送U", "ready_minute": 8, "deadline_time": 15, "urgent": true},
+    "V": {"pickup": "取V", "dropoff": "送V", "ready_minute": 8, "deadline_time": 22, "urgent": true}
+  },
+  "map_points": {
+    "li_now": [8, 2], "wang_now": [10, 5], "zhao_now": [15, 3],
+    "取A": [8, 2], "送A": [8, 3], "取U": [8, 3], "送U": [6, 3],
+    "取V": [11, 3], "送V": [12, 3]
+  }
+}

@@ -4,8 +4,8 @@ from pathlib import Path
 import sys
 
 
-# code/ 中的脚本沿用顶层导入，仅在加载后端时把它放进搜索路径。
-backend_path = str(Path(__file__).resolve().parents[1] / "code")
+# code_rule/ 中的脚本沿用顶层导入，仅在加载后端时修改搜索路径。
+backend_path = str(Path(__file__).resolve().parents[1] / "code_rule")
 sys.path.insert(0, backend_path)
 try:
     from coordinator import (
