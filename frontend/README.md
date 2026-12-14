@@ -15,7 +15,7 @@
 
 | 变量 | 默认值 | 用途 |
 |---|---|---|
-| `ROUTESHIFT_MAX_ROUNDS` | `8` | 轮次下拉框的上限，范围 1–8。更高的硬上限由 `code/coordinator.py` 的 `ROUND_LIMIT` 决定。 |
+| `ROUTESHIFT_MAX_ROUNDS` | `8` | 轮次下拉框的上限，范围 1–8。更高的硬上限由 `code_rule/coordinator.py` 的 `ROUND_LIMIT` 决定。 |
 | `ROUTESHIFT_DEFAULT_ROUNDS` | `4` | 窗口打开时选中的轮次。若高于当前上限，自动选中上限。 |
 | `ROUTESHIFT_PROPOSAL_SOURCE` | `scripted` | 默认提案来源，`scripted` 为预写建议，`agent` 为豆包 Agent。 |
 
